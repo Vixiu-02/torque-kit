@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-blueprint text-ink font-body antialiased;
+  background-image:
+    linear-gradient(rgba(35, 56, 84, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35, 56, 84, 0.35) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+*:focus-visible {
+  outline: 2px solid #ff7a1a;
+  outline-offset: 3px;
+}
+
+.panel {
+  @apply bg-panel border border-line rounded-lg;
+}
+
+.label {
+  @apply font-display text-[11px] uppercase tracking-[0.2em] text-muted;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
