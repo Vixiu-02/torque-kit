@@ -38,21 +38,3 @@ npm run format:check     # prettier --check
 npm run build             # tsc -b && vite build
 ```
 
-## Deploy
-Repo na GitHubie jako `torque-kit` (albo zmień `base` w `vite.config.ts`
-i `homepage` w `package.json` na własną nazwę):
-```bash
-git init
-git remote add origin https://github.com/vixiu-02/torque-kit.git
-git add -A && git commit -m "init"
-git push -u origin main
-```
-Ustawienia repo → **Settings → Pages → Source: GitHub Actions**
-(workflow `deploy.yml` zrobi resztę automatycznie po pushu do `main`).
-
-## Co warto podkreślić w CV / rozmowie
-- Świadomie wybrany zakres logiki biznesowej pod testy jednostkowe (czyste
-  funkcje, bez side-effectów) — `src/lib/`
-- Pipeline rozdzielony na dwa joby: jakość kodu (CI) i deploy — deploy czeka
-  na zielony CI, nie jedzie "na ślepo"
-- Coverage thresholds w konfiguracji Vitest (nie tylko test — też próg jakości)
